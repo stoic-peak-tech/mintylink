@@ -1,8 +1,12 @@
+<p align="center"><img src="store/icon.svg" width="96" alt="MintyLink icon"></p>
+
 # MintyLink
 
 Copy clean links. MintyLink strips tracking parameters (`utm_source`, `fbclid`, `si`, `igshid` and friends) from a URL at the moment you share it, so you stop pasting links with a tail of junk on the end.
 
 It cleans on copy. It does not rewrite pages while you browse.
+
+![MintyLink popup cleaning an Amazon link](store/screenshots/01-popup.png)
 
 ## Use it
 
@@ -18,7 +22,11 @@ The toolbar badge briefly shows how many parameters were removed.
 - No analytics, no accounts, no data collected.
 - Permissions: `activeTab` (read the current tab's address when you ask), `scripting` and `clipboardWrite` (put the result on your clipboard), `contextMenus` (the right-click items).
 
-## Install from source
+## Install
+
+Chrome Web Store and Edge Add-ons listings are coming. Until then, install from source below.
+
+### Install from source
 
 ```sh
 npm install
@@ -26,6 +34,10 @@ npm run build
 ```
 
 Open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and select the `dist` folder.
+
+Before and after, using the real `cleanUrl`:
+
+![Before and after examples](store/screenshots/02-before-after.png)
 
 ## How it works
 
