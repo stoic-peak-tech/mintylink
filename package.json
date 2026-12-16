@@ -1,0 +1,22 @@
+{
+  "name": "mintylink",
+  "version": "0.1.0",
+  "description": "MintyLink: strip tracking parameters from links when you copy them.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "rule-builder": "node scripts/build-rule-builder.mjs",
+    "rule-builder:watch": "node scripts/build-rule-builder.mjs --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && cd dist && zip -r ../mintylink.zip ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.300",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT"
+}

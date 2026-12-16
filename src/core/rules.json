@@ -1,0 +1,73 @@
+{
+  "global": [
+    "fbclid", "gclid", "dclid", "gbraid", "wbraid", "msclkid", "yclid",
+    "ttclid", "twclid", "li_fat_id", "mc_eid", "mc_cid", "_hsenc", "_hsmi",
+    "__hssc", "__hstc", "__hsfp", "hsctatracking", "mkt_tok", "igshid",
+    "vero_id", "oly_enc_id", "oly_anon_id", "_openstat", "wickedid"
+  ],
+  "globalPrefixes": ["utm_", "pk_", "mtm_", "hsa_"],
+  "hosts": [
+    {
+      "name": "YouTube",
+      "hosts": ["youtube.com", "youtu.be"],
+      "remove": ["si", "feature", "pp"]
+    },
+    {
+      "name": "Spotify",
+      "hosts": ["spotify.com"],
+      "remove": ["si", "context"]
+    },
+    {
+      "name": "X / Twitter",
+      "hosts": ["twitter.com", "x.com"],
+      "remove": ["s", "t", "ref_src", "ref_url"]
+    },
+    {
+      "name": "LinkedIn",
+      "hosts": ["linkedin.com"],
+      "remove": [
+        "trackingid", "trk", "trkinfo", "lipi", "midtoken", "midsig",
+        "eid", "otptoken", "rcm", "refid", "originalsubdomain"
+      ]
+    },
+    {
+      "name": "Instagram",
+      "hosts": ["instagram.com"],
+      "remove": ["igsh", "igshid"]
+    },
+    {
+      "name": "Facebook",
+      "hosts": ["facebook.com"],
+      "remove": ["mibextid", "__tn__", "rdid"],
+      "removePrefixes": ["__cft__"]
+    },
+    {
+      "name": "Reddit",
+      "hosts": ["reddit.com"],
+      "remove": ["share_id", "rdt", "ref_source"]
+    },
+    {
+      "name": "Medium (keeps sk, the friend-link token)",
+      "hosts": ["medium.com"],
+      "remove": ["source"]
+    },
+    {
+      "name": "Google Search",
+      "hosts": ["google.com"],
+      "remove": [
+        "ved", "ei", "sca_esv", "sxsrf", "gs_lcrp", "gs_lp", "sclient",
+        "uact", "oq", "aqs", "sourceid"
+      ]
+    },
+    {
+      "name": "Amazon product pages",
+      "hosts": [
+        "amazon.com", "amazon.co.uk", "amazon.ca", "amazon.de",
+        "amazon.fr", "amazon.it", "amazon.es", "amazon.com.au", "amazon.co.jp"
+      ],
+      "pathMatch": "/(dp|gp/product)/",
+      "keepOnly": [],
+      "pathReplace": [{ "pattern": "/ref=[^/]*$", "with": "" }]
+    }
+  ]
+}
