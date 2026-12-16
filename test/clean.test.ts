@@ -91,6 +91,22 @@ describe("site rules", () => {
   });
 });
 
+describe("broken rules", () => {
+  it("skips a rule with an invalid regex and still applies the others", () => {
+    const rules = {
+      global: ["fbclid"],
+      globalPrefixes: ["utm_"],
+      hosts: [
+        { hosts: ["example.com"], pathMatch: "([", remove: ["a"] },
+        { hosts: ["example.com"], remove: ["b"], pathReplace: [{ pattern: "(", with: "" }] },
+      ],
+    };
+    expect(cleanUrl("https://example.com/p?a=1&b=2&fbclid=3", rules).url).toBe(
+      "https://example.com/p?a=1",
+    );
+  });
+});
+
 describe("result details", () => {
   it("reports what was removed", () => {
     const r = cleanUrl("https://example.com/?utm_source=news&id=1&fbclid=zzz");

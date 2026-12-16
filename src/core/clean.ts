@@ -51,6 +51,15 @@ function safeDecode(s: string): string {
   }
 }
 
+/** A rule with a broken pattern is skipped instead of breaking every URL on its host. */
+function safeRegExp(pattern: string): RegExp | null {
+  try {
+    return new RegExp(pattern);
+  } catch {
+    return null;
+  }
+}
+
 function hostMatches(hostname: string, domain: string): boolean {
   return hostname === domain || hostname.endsWith("." + domain);
 }
@@ -86,12 +95,13 @@ export function cleanUrl(input: string, rules: Rules = DEFAULT_RULES): CleanResu
   const hostRules = rules.hosts.filter(
     (r) =>
       r.hosts.some((d) => hostMatches(hostname, d)) &&
-      (!r.pathMatch || new RegExp(r.pathMatch).test(url.pathname)),
+      (!r.pathMatch || safeRegExp(r.pathMatch)?.test(url.pathname)),
   );
 
   for (const r of hostRules) {
     for (const rep of r.pathReplace ?? []) {
-      url.pathname = url.pathname.replace(new RegExp(rep.pattern), rep.with);
+      const re = safeRegExp(rep.pattern);
+      if (re) url.pathname = url.pathname.replace(re, rep.with);
     }
   }
 
