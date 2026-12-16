@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="128" y2="128">
+      <stop offset="0" stop-color="#3fd6a4"/>
+      <stop offset="1" stop-color="#1f9e78"/>
+    </linearGradient>
+    <!-- the half of the icon where the first link passes over the second -->
+    <clipPath id="over"><polygon points="40,40 88,40 40,88"/></clipPath>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+
+  <!-- chain link: two interlocked capsules on the diagonal -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28.75,78.60 L49.40,57.95 A14.6 14.6 0 0 1 70.05,78.60 L49.40,99.25 A14.6 14.6 0 0 1 28.75,78.60 Z" stroke="#fff" stroke-width="10.5"/>
+    <!-- second link, with a thin gap cut around it so the crossing reads as interlocked -->
+    <path d="M57.95,49.40 L78.60,28.75 A14.6 14.6 0 0 1 99.25,49.40 L78.60,70.05 A14.6 14.6 0 0 1 57.95,49.40 Z" stroke="url(#bg)" stroke-width="17"/>
+    <path d="M57.95,49.40 L78.60,28.75 A14.6 14.6 0 0 1 99.25,49.40 L78.60,70.05 A14.6 14.6 0 0 1 57.95,49.40 Z" stroke="#fff" stroke-width="10.5"/>
+    <!-- first link redrawn over the second on one side only -->
+    <g clip-path="url(#over)">
+      <path d="M28.75,78.60 L49.40,57.95 A14.6 14.6 0 0 1 70.05,78.60 L49.40,99.25 A14.6 14.6 0 0 1 28.75,78.60 Z" stroke="url(#bg)" stroke-width="17"/>
+      <path d="M28.75,78.60 L49.40,57.95 A14.6 14.6 0 0 1 70.05,78.60 L49.40,99.25 A14.6 14.6 0 0 1 28.75,78.60 Z" stroke="#fff" stroke-width="10.5"/>
+    </g>
+  </g>
+
+  <!-- small sparkle: "clean" -->
+  <path d="M30 17 l2.6 7.2 7.2 2.6 -7.2 2.6 -2.6 7.2 -2.6 -7.2 -7.2 -2.6 7.2 -2.6z" fill="#fff"/>
+</svg>
