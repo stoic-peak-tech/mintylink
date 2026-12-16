@@ -10,7 +10,9 @@
     "rule-builder:watch": "node scripts/build-rule-builder.mjs --watch",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "package": "npm run build && cd dist && zip -r ../mintylink.zip ."
+    "package": "npm run build && cd dist && zip -r ../mintylink.zip .",
+    "build:firefox": "node scripts/build-firefox.mjs",
+    "package:firefox": "npm run build:firefox && cd dist-firefox && zip -r ../mintylink-firefox.zip ."
   },
   "devDependencies": {
     "@types/chrome": "^0.0.300",

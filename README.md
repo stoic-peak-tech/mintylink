@@ -18,6 +18,8 @@ The toolbar badge briefly shows how many parameters were removed.
 
 ## Privacy
 
+See [PRIVACY.md](PRIVACY.md) for the full policy.
+
 - No network requests. Everything runs locally.
 - No analytics, no accounts, no data collected.
 - Permissions: `activeTab` (read the current tab's address when you ask), `scripting` and `clipboardWrite` (put the result on your clipboard), `contextMenus` (the right-click items).
@@ -38,6 +40,15 @@ Open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and
 Before and after, using the real `cleanUrl`:
 
 ![Before and after examples](store/screenshots/02-before-after.png)
+
+### Firefox
+
+```sh
+npm run build:firefox     # builds dist-firefox/
+npm run package:firefox   # also zips it as mintylink-firefox.zip
+```
+
+Open `about:debugging`, choose **This Firefox**, then **Load Temporary Add-on**, and select `dist-firefox/manifest.json`. Firefox needs 140 or newer.
 
 ## How it works
 
