@@ -27,7 +27,8 @@ See [PRIVACY.md](PRIVACY.md) for the full policy.
 ## Install
 
 - **Microsoft Edge:** [MintyLink on Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mintylink-strip-tracking/oagpolooljnajnioabocpkbcnomncdmb)
-- **Chrome, Firefox and Safari:** listings are coming. Until then, install from source below.
+- **Firefox:** [MintyLink on Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/mintylink/)
+- **Chrome and Safari:** listings are coming. Until then, install from source below.
 
 ### Install from source
 
